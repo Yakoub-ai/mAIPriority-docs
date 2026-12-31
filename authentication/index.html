@@ -21,25 +21,30 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication" aria-current="page">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication" aria-current="page">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Authentication</h1>
-<p>People sign in with a magic link, Google, GitHub, or email and password. Optional MFA can be required. That browser session is the UI credential.</p>
+<p>People sign in with a magic link, Google, GitHub, or email and password. Optional MFA can be required. That browser session is the UI credential. The web app, including Settings, stays available on Free.</p>
 <figure>
   <img src="/img/screenshots/app-auth.png" alt="Sign-in form with password, magic link, Google, and GitHub">
   <figcaption>Live sign-in page.</figcaption>
 </figure>
 <h2>Personal tokens</h2>
+<p>API and MCP need a paid plan: Starter, Pro, or Teams, including an active Teams seat. Free keeps the web app. Settings on Free still lists leftover tokens and lets you revoke them. Paid machine access is what lets a coding tool, MCP, or your own agent read and propose against <code>/api/v1</code>. See <a href="/plans">plans</a> and <a href="https://app.maipriority.com/pricing">pricing</a>.</p>
 <ul>
-  <li>Mint and revoke in Settings while signed in. MFA is required when you enrolled it or the team requires it.</li>
+  <li>Mint on a paid plan, and revoke in Settings while signed in. MFA is required when you enrolled it or the team requires it.</li>
   <li>Format: <code>mai_pat_</code> plus a random secret. Shown once.</li>
   <li>The server stores an HMAC-SHA256 hash with a server pepper, plus prefix, last four, scopes, expiry, last-used time, and revoke flag.</li>
   <li>Default expiry is 90 days. Mint may choose up to 365 days. A user may hold 20 tokens.</li>
   <li>Send <code>Authorization: Bearer mai_pat_…</code> on <code>/api/v1</code> only.</li>
 </ul>
 <p>Rotate by revoking, then minting. The old secret dies on the next request. Account delete, leaving a team, or owner removal of a member revokes that person’s tokens.</p>
-<p>The Settings mint form currently issues the coding-tool read and propose scopes, plus optional <code>proposals:approve</code>.</p>
+<p>The Settings mint form issues the coding-tool read and propose scopes, including <code>artifacts:read</code> and <code>artifacts:propose</code>, plus optional <code>proposals:approve</code>. Existing tokens keep the scopes stored at mint. Artifact routes return 403 until you mint a new coding-tool token.</p>
+<p>Order on every authenticated <code>/api/v1</code> route: missing or invalid token is 401; a valid token whose holder is Free is 402; then scope, role, and tenancy. Unauthenticated <code>GET /api/v1/me</code> stays 401. <code>GET /api/v1/openapi.json</code> stays public.</p>
+<p>The paid-gate 402 body is:</p>
+<pre><code>{"message": "API and MCP access require a paid plan.", "upgrade_url": "/pricing", "feature": "api"}</code></pre>
+<p>After a downgrade, leftover tokens remain listable and revocable. Machine calls with those tokens wait until the account is paid again or the token is revoked. Session proposal review stays available so pending proposals can still be decided.</p>
 <figure>
   <img src="/img/screenshots/app-settings-tokens.png" alt="Settings API tokens card with mint form, token list, and revoke">
   <figcaption>Mint and revoke tokens in Settings. The secret is shown once and is not included here. Local run of the real app; the listed token is demo metadata only.</figcaption>

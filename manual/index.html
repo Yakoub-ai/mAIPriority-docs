@@ -21,10 +21,11 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual" aria-current="page">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual" aria-current="page">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Manual use with curl</h1>
+<p>Your own agent or a terminal can call the same contract. No mAI.Priority specialist is required. API calls need a paid-plan token.</p>
 <pre><code>export MAIPRIORITY_API_BASE='https://app.maipriority.com'
 export MAIPRIORITY_TOKEN='mai_pat_…'
 
@@ -32,7 +33,26 @@ curl -sS "$MAIPRIORITY_API_BASE/api/v1/me" \
   -H "Authorization: Bearer $MAIPRIORITY_TOKEN"
 
 curl -sS "$MAIPRIORITY_API_BASE/api/v1/projects?limit=50&offset=0" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN"
+
+curl -sS "$MAIPRIORITY_API_BASE/api/v1/projects/123/plan" \
   -H "Authorization: Bearer $MAIPRIORITY_TOKEN"</code></pre>
+<h2>Propose a requirement</h2>
+<pre><code>curl -sS -X POST "$MAIPRIORITY_API_BASE/api/v1/proposals" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: add-login-requirement-1" \
+  -d '{
+    "summary": "Add login requirement",
+    "project_id": 123,
+    "ops": [{
+      "op": "create_requirement",
+      "title": "Users can reset a password",
+      "kind": "functional",
+      "acceptance_criteria": "A signed-in user can request a reset email."
+    }]
+  }'</code></pre>
+<p>The proposal stays pending. No requirement row is inserted until a person approves.</p>
 <h2>Propose a task</h2>
 <pre><code>curl -sS -X POST "$MAIPRIORITY_API_BASE/api/v1/proposals" \
   -H "Authorization: Bearer $MAIPRIORITY_TOKEN" \
@@ -50,13 +70,13 @@ curl -sS "$MAIPRIORITY_API_BASE/api/v1/projects?limit=50&offset=0" \
     }]
   }'</code></pre>
 <h2>Human approve</h2>
-<p>Type this yourself. Use a token that has <code>proposals:approve</code>. Coding-tool tokens should omit that scope.</p>
+<p>Approve on the project page or in Settings. A content writer on that project may decide. You can also type this yourself with a token that has <code>proposals:approve</code>. Coding-tool tokens should omit that scope.</p>
 <pre><code>curl -sS -X POST "$MAIPRIORITY_API_BASE/api/v1/proposals/PROPOSAL_ID/approve" \
   -H "Authorization: Bearer $MAIPRIORITY_TOKEN"</code></pre>
-<p>You can also approve in Settings. Review every stored field. The summary is only a label from the tool.</p>
+<p>Review every stored field. The summary is only a label from the tool. After approval, re-read the proposal and the touched records. A light check that the update landed is enough. Do not add filler to the project records.</p>
 <figure>
   <img src="/img/screenshots/app-settings-proposals.png" alt="Settings pending proposal approval card">
-  <figcaption>Human approval in Settings. Local run of the real app.</figcaption>
+  <figcaption>Human approval in Settings. The project page also lists pending public proposals. Local run of the real app.</figcaption>
 </figure>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>

@@ -21,7 +21,7 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans" aria-current="page">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans" aria-current="page">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Plans, roles, and teams</h1>
@@ -31,10 +31,10 @@
 </figure>
 <h2>Use the subscription fully</h2>
 <ol>
-  <li><strong>Free.</strong> Score up to 3 projects, use Gantt, and export CSV or DevOps. AI helpers stay locked.</li>
-  <li><strong>Starter.</strong> Raise the project cap, turn on AI proposals, and open financial reports.</li>
-  <li><strong>Pro.</strong> Unlimited projects, comments, and subtasks, plus the higher AI allowance.</li>
-  <li><strong>Teams.</strong> Shared workspace, invites, assignment, comments, and subtasks. Start a team from the Team page after the subscription is active.</li>
+  <li><strong>Free.</strong> Score up to 3 projects, use Gantt, export CSV or DevOps, and keep the web app, including Settings. AI helpers stay on paid plans. API, MCP, and coding-tool access are part of the paid plans. If leftover tokens remain, Settings still lists them so you can revoke them.</li>
+  <li><strong>Starter.</strong> Raise the project cap, turn on AI proposals, open financial reports, and use API, MCP, and coding-tool access.</li>
+  <li><strong>Pro.</strong> Unlimited projects, comments, and subtasks, plus the higher AI allowance and the same machine access.</li>
+  <li><strong>Teams.</strong> Shared workspace, invites, assignment, comments, and subtasks. An active Teams seat keeps API and MCP access. Start a team from the Team page after the subscription is active.</li>
 </ol>
 <figure>
   <img src="/img/screenshots/app-project-financials.png" alt="Financials tab available on paid plans">
@@ -46,18 +46,19 @@
 </figure>
 <figure>
   <img src="/img/screenshots/app-settings-proposals.png" alt="Settings pending API proposal with Approve and Reject">
-  <figcaption>AI and coding-tool writes wait here until you approve. Local run of the real app.</figcaption>
+  <figcaption>Coding-tool writes wait here, or on the project page, until you approve. Local run of the real app.</figcaption>
 </figure>
 <table>
   <thead><tr><th>Plan</th><th>Price</th><th>Projects</th><th>Notable limits</th></tr></thead>
   <tbody>
-    <tr><td>Free</td><td>$0</td><td>3</td><td>Scoring, Gantt, CSV/DevOps export. No AI.</td></tr>
-    <tr><td>Starter</td><td>$4/mo</td><td>20</td><td>AI proposals, financial reports, card AI tools.</td></tr>
-    <tr><td>Pro</td><td>$8/mo</td><td>Unlimited</td><td>Comments, subtasks, card tools.</td></tr>
-    <tr><td>Teams</td><td>$7/seat/mo, 3 seat minimum</td><td>Unlimited</td><td>Workspace, invites, assignment, comments, subtasks.</td></tr>
+    <tr><td>Free</td><td>$0</td><td>3</td><td>Scoring, Gantt, CSV/DevOps export, web app, token list and revoke. API and MCP are on paid plans.</td></tr>
+    <tr><td>Starter</td><td>$4/mo</td><td>20</td><td>AI proposals, financial reports, card AI tools, API, MCP, and coding-tool access.</td></tr>
+    <tr><td>Pro</td><td>$8/mo</td><td>Unlimited</td><td>Comments, subtasks, card tools, API, MCP, and coding-tool access.</td></tr>
+    <tr><td>Teams</td><td>$7/seat/mo, 3 seat minimum</td><td>Unlimited</td><td>Workspace, invites, assignment, comments, subtasks, API, MCP, and coding-tool access.</td></tr>
   </tbody>
 </table>
-<p>Team roles: owner, admin, member, viewer. Viewers can read and comment. Content writers (owner, admin, member) can propose public API writes. A personal token cannot exceed the person’s role.</p>
+<p>Machine access needs a paid plan. The web app stays on Free. If you downgrade, leftover tokens can still be listed and revoked in Settings; machine calls with those tokens wait until the account is paid again. Compare plans at <a href="https://app.maipriority.com/pricing">app.maipriority.com/pricing</a>.</p>
+<p>Team roles: owner, admin, member, viewer. Viewers can read. Content writers (owner, admin, member) can propose public API writes. A content writer on that project can approve or reject a public proposal on the project page. A personal token cannot exceed the person’s role.</p>
 <p>Job roles such as engineer, PM, or architect change onboarding defaults and the AI persona. They do not change API scopes.</p>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>

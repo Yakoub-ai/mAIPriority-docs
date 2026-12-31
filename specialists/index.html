@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Specialists · mAI.Priority docs</title>
+  <meta name="description" content="Optional SDLC specialist agents for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists" aria-current="page">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Optional specialist agents</h1>
+<p class="lead">You may plan and execute with your own agents and frameworks. mAI.Priority agents are optional. The connector attaches to the API and MCP. Specialists, when you choose them, advise and draft.</p>
+<h2>Connector and specialists</h2>
+<ul>
+  <li><strong>Connector.</strong> The <a href="/skill">skill</a> and <a href="/mcp">MCP</a> attach to the API, resolve the project, read lifecycle records, and propose documentation or planning updates.</li>
+  <li><strong>Specialists.</strong> Optional professional agents for SDLC stages and matching engineering specialties. They advise and produce drafts in the product’s record shapes.</li>
+  <li><strong>Your own agents.</strong> Fully supported. Point them at the same MCP or REST contract. The product does not require mAI.Priority agents.</li>
+</ul>
+<p>The portable skills package will live at <a href="https://github.com/Yakoub-ai/mAIPriority-AI">https://github.com/Yakoub-ai/mAIPriority-AI</a>. That repository is not created yet. Until it exists, use the connector download on <a href="/install">Installation</a>. Specialist skill files will live in that repo when it is available. Using them remains optional.</p>
+<h2>SDLC stages</h2>
+<ul>
+  <li>Idea</li>
+  <li>Discovery</li>
+  <li>Requirements</li>
+  <li>Solution design</li>
+  <li>Delivery</li>
+  <li>Testing</li>
+  <li>Release</li>
+</ul>
+<h2>Engineering specialties</h2>
+<ul>
+  <li>Product / intake</li>
+  <li>Architecture</li>
+  <li>Backend</li>
+  <li>Frontend</li>
+  <li>Data</li>
+  <li>Security</li>
+  <li>QA / test engineering</li>
+  <li>Release / operations</li>
+</ul>
+<h2>Writes stay proposals</h2>
+<p>A specialist may read the live project through the connector or MCP when a token is present. Any mAI.Priority change still goes through <code>create_proposal</code>. A person approves on the project page or in Settings. Specialists never approve or reject. MCP has no approve tool.</p>
+<h2>Light check after approval</h2>
+<p>After a person approves, the connector or a specialist lightly verifies that the update actually happened and that documentation and planning are correctly recorded. Keep that check light. Architecture, product areas, tasks, and similar records may carry a little more information. Do not clutter projects, documents, or proposals. Your own agents may use the same light check; the product does not require a mAI.Priority agent to perform it.</p>
+<p>API and MCP need a paid plan. Free keeps the web app. See <a href="/plans">plans</a>.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

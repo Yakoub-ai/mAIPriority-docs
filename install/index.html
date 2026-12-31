@@ -21,23 +21,39 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install" aria-current="page">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install" aria-current="page">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Installation</h1>
-<p>You need Python 3, a personal token, and the two install files:</p>
+<p>API, MCP, and coding-tool skills are part of Starter, Pro, and Teams. You need Python 3 and a personal token from a paid plan. You may use mAI.Priority’s connector, optional specialists, or your own agent. Every machine write stays a proposal a person approves.</p>
+<h2>Skills repo</h2>
+<p>The portable package will live at <a href="https://github.com/Yakoub-ai/mAIPriority-AI">https://github.com/Yakoub-ai/mAIPriority-AI</a>. That repository is not created yet. Until it exists, download the connector files from this docs host. When the skills repo is available, clone it and point each tool at <code>mcp/server.py</code> and <code>skills/maipriority/SKILL.md</code> in that checkout. Specialist skills, when published there, stay optional.</p>
+<pre><code># When the skills repo exists:
+git clone https://github.com/Yakoub-ai/mAIPriority-AI.git
+# Then launch python3 mAIPriority-AI/mcp/server.py over stdio.</code></pre>
+<h2>Download fallback</h2>
+<p>You need the two install files from this site:</p>
 <ul>
   <li><a href="/install/mcp/server.py">MCP server</a></li>
-  <li><a href="/install/skill/SKILL.md">Skill</a></li>
+  <li><a href="/install/skill/SKILL.md">Connector skill</a></li>
 </ul>
-<p>Download from the docs host:</p>
 <pre><code>mkdir -p ~/.maipriority/mcp ~/.maipriority/skill
 curl -fsSL https://docs.maipriority.com/install/mcp/server.py -o ~/.maipriority/mcp/server.py
 curl -fsSL https://docs.maipriority.com/install/skill/SKILL.md -o ~/.maipriority/skill/SKILL.md
 export MAIPRIORITY_TOKEN='mai_pat_…'</code></pre>
-<p>The same paths also work at <code>https://maipriority-docs.vercel.app/install/…</code>.</p>
+<p>The same paths also work at <code>https://maipriority-docs.vercel.app/install/…</code>. Keep the token in the environment. Examples use the placeholder <code>mai_pat_…</code>.</p>
+<p>Shared stdio launch, used by the snippets below:</p>
+<pre><code>{
+  "command": "python3",
+  "args": ["/home/you/.maipriority/mcp/server.py"],
+  "env": {
+    "MAIPRIORITY_TOKEN": "mai_pat_…",
+    "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
+  }
+}</code></pre>
+<p>Replace <code>/home/you</code> with your home directory. After the skills repo is public, point <code>args</code> at that clone’s <code>mcp/server.py</code> instead.</p>
 <h2>Grok Build</h2>
-<p>Add a local MCP server that runs <code>python3</code> with the downloaded <code>server.py</code>, and set env <code>MAIPRIORITY_TOKEN</code>. Put the skill where Grok Build loads project skills, or paste its instructions into the session. Keep the token in the environment, not in a committed file.</p>
+<p>Add a local MCP server that runs <code>python3</code> with the downloaded <code>server.py</code>, and set env <code>MAIPRIORITY_TOKEN</code>. Put the skill where Grok Build loads project skills, or paste its instructions into the session.</p>
 <pre><code>{
   "mcpServers": {
     "maipriority": {
@@ -51,14 +67,86 @@ export MAIPRIORITY_TOKEN='mai_pat_…'</code></pre>
   }
 }</code></pre>
 <h2>VS Code</h2>
-<p>Create <code>.vscode/mcp.json</code> in the checkout, or add the server in the MCP user config. Use the same command, args, and env as above. Do not commit a real token. Prefer an env file outside git.</p>
+<p>For GitHub Copilot in VS Code, put a portable <code>mcpServers</code> entry in workspace-root <code>.mcp.json</code> or in <code>~/.copilot/mcp-config.json</code>. Older Local harness files used <code>.vscode/mcp.json</code> with a <code>servers</code> object. Use the same command, args, and env as above. Prefer forwarding <code>MAIPRIORITY_TOKEN</code> from the environment rather than committing a secret. Copy the skill into the workspace skills folder your agent loads.</p>
+<pre><code>{
+  "mcpServers": {
+    "maipriority": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["/home/you/.maipriority/mcp/server.py"],
+      "env": {
+        "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
+      }
+    }
+  }
+}</code></pre>
 <h2>Claude Code</h2>
 <pre><code>claude mcp add maipriority --env MAIPRIORITY_TOKEN="$MAIPRIORITY_TOKEN" -- python3 "$HOME/.maipriority/mcp/server.py"</code></pre>
 <p>Copy <code>SKILL.md</code> into the Claude Code skills directory for the project or user, following Claude Code’s skill layout. Restart the session so the MCP tools appear.</p>
-<h2>Other CLIs</h2>
-<p>Any tool that can launch a stdio MCP server can run the same command. If the tool has no MCP support, use <a href="/manual">manual curl</a>.</p>
+<h2>Cursor</h2>
+<p>Create project <code>.cursor/mcp.json</code> or user <code>~/.cursor/mcp.json</code>. Cursor interpolates <code>${env:MAIPRIORITY_TOKEN}</code> and <code>${userHome}</code>.</p>
+<pre><code>{
+  "mcpServers": {
+    "maipriority": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${userHome}/.maipriority/mcp/server.py"],
+      "env": {
+        "MAIPRIORITY_TOKEN": "${env:MAIPRIORITY_TOKEN}",
+        "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
+      }
+    }
+  }
+}</code></pre>
+<p>Copy the skill into the project skills location Cursor loads, then reload MCP.</p>
+<h2>Codex</h2>
+<p>Codex reads stdio servers from <code>~/.codex/config.toml</code> or a trusted project’s <code>.codex/config.toml</code>. Forward the token from the environment:</p>
+<pre><code>codex mcp add maipriority -- python3 "$HOME/.maipriority/mcp/server.py"</code></pre>
+<pre><code>[mcp_servers.maipriority]
+command = "python3"
+args = ["/home/you/.maipriority/mcp/server.py"]
+env_vars = ["MAIPRIORITY_TOKEN"]
+
+[mcp_servers.maipriority.env]
+MAIPRIORITY_API_BASE = "https://app.maipriority.com"</code></pre>
+<p>Load the connector skill in the Codex session the same way you load other skill files.</p>
+<h2>Pi</h2>
+<p>Pi launches stdio MCP from <code>~/.pi/agent/mcp.json</code> or project <code>.pi/mcp.json</code>.</p>
+<pre><code>pi mcp add maipriority --env MAIPRIORITY_TOKEN='${MAIPRIORITY_TOKEN}' -- python3 "$HOME/.maipriority/mcp/server.py"
+pi mcp list</code></pre>
+<pre><code>{
+  "mcpServers": {
+    "maipriority": {
+      "command": "python3",
+      "args": ["/home/you/.maipriority/mcp/server.py"],
+      "env": {
+        "MAIPRIORITY_TOKEN": "${MAIPRIORITY_TOKEN}",
+        "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
+      }
+    }
+  }
+}</code></pre>
+<h2>Windsurf</h2>
+<p>Open Cascade’s MCP config. Current installs often use <code>~/.config/devin/mcp_config.json</code>. Older Windsurf builds used <code>~/.codeium/windsurf/mcp_config.json</code>. Add a stdio server, then refresh MCP.</p>
+<pre><code>{
+  "mcpServers": {
+    "maipriority": {
+      "command": "python3",
+      "args": ["/home/you/.maipriority/mcp/server.py"],
+      "env": {
+        "MAIPRIORITY_TOKEN": "mai_pat_…",
+        "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
+      }
+    }
+  }
+}</code></pre>
+<p>Keep a real token out of a committed file. Prefer your user config, or an environment value the editor expands.</p>
+<h2>stdio MCP</h2>
+<p>Any tool that can launch a stdio MCP server can run <code>python3 /home/you/.maipriority/mcp/server.py</code> with <code>MAIPRIORITY_TOKEN</code> set. Confirm <code>tools/list</code> returns the 21 tools, including <code>get_plan</code>, and no approve tool.</p>
+<h2>Bring your own agent</h2>
+<p>Point your own CLI, IDE, or agent framework at the same MCP server or at <code>/api/v1</code> with curl. You do not need to load a mAI.Priority specialist. Reads use the personal token. Writes are <code>POST /api/v1/proposals</code> or MCP <code>create_proposal</code>. A person approves on the project page or in Settings. After approval, a light re-read of the touched records is enough to confirm the update landed and that documentation and planning are correctly recorded. See <a href="/manual">manual curl</a>.</p>
 <h2>Manual use</h2>
-<p>No MCP is required. Export the token and call <code>/api/v1</code> with curl. Approve in Settings, or with a second token that has <code>proposals:approve</code>.</p>
+<p>No MCP is required. Export the token and call <code>/api/v1</code> with curl. Approve on the project page or in Settings, or with a second token that has <code>proposals:approve</code>.</p>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
     </main>
