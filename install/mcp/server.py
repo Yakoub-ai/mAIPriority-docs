@@ -439,21 +439,128 @@ def handle(message: dict) -> dict | None:
     return _result(id_, error={"code": -32601, "message": f"Method not found: {method}"})
 
 
-def main() -> None:
-    for line in sys.stdin:
-        line = line.strip()
+def _write_message(payload: dict, framing: str) -> None:
+    body = json.dumps(payload).encode("utf-8")
+    if framing == "content-length":
+        sys.stdout.buffer.write(f"Content-Length: {len(body)}\r\n\r\n".encode("ascii") + body)
+        sys.stdout.buffer.flush()
+        return
+    sys.stdout.buffer.write(body + b"\n")
+    sys.stdout.buffer.flush()
+
+
+def _parse_error() -> dict:
+    return {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+
+
+def _read_exact(stdin, buf: bytearray, size: int) -> bytes | None:
+    while len(buf) < size:
+        chunk = stdin.read(size - len(buf))
+        if not chunk:
+            return None
+        buf.extend(chunk)
+    data = bytes(buf[:size])
+    del buf[:size]
+    return data
+
+
+def _read_until(stdin, buf: bytearray, marker: bytes) -> bytes | None:
+    while marker not in buf:
+        chunk = stdin.read(1)
+        if not chunk:
+            return None if not buf else bytes(buf)
+        buf.extend(chunk)
+    idx = buf.index(marker) + len(marker)
+    data = bytes(buf[:idx])
+    del buf[:idx]
+    return data
+
+
+def _header_length(header_blob: bytes) -> int | None:
+    text = header_blob.decode("ascii", errors="replace")
+    for raw_line in text.replace("\r\n", "\n").split("\n"):
+        line = raw_line.strip()
         if not line:
             continue
+        name, sep, value = line.partition(":")
+        if sep and name.strip().lower() == "content-length":
+            try:
+                length = int(value.strip())
+            except ValueError:
+                return None
+            return length if length >= 0 else None
+    return None
+
+
+def _next_message(stdin, buf: bytearray) -> tuple[str, bytes] | None:
+    while True:
+        while buf[:1] in (b" ", b"\t", b"\r", b"\n"):
+            del buf[:1]
+        if buf:
+            break
+        chunk = stdin.read(1)
+        if not chunk:
+            return None
+        buf.extend(chunk)
+
+    if buf[:1] in (b"{", b"["):
+        line = _read_until(stdin, buf, b"\n")
+        if line is None:
+            return None
+        return "newline", line.strip()
+
+    first_line = _read_until(stdin, buf, b"\n")
+    if first_line is None:
+        return None
+    if b":" not in first_line:
+        return "newline", first_line.strip()
+
+    header = bytearray(first_line)
+    if not header.endswith(b"\r\n"):
+        # Header block used bare LF line endings.
+        while not (header.endswith(b"\n\n") or header.endswith(b"\r\n\r\n")):
+            nxt = _read_until(stdin, buf, b"\n")
+            if nxt is None:
+                return "content-length", b""
+            header.extend(nxt)
+    else:
+        while not header.endswith(b"\r\n\r\n"):
+            nxt = _read_until(stdin, buf, b"\n")
+            if nxt is None:
+                return "content-length", b""
+            header.extend(nxt)
+
+    length = _header_length(bytes(header))
+    if length is None:
+        return "content-length", b""
+    body = _read_exact(stdin, buf, length)
+    if body is None:
+        return "content-length", b""
+    return "content-length", body
+
+
+def main() -> None:
+    stdin = sys.stdin.buffer
+    buf = bytearray()
+    while True:
+        incoming = _next_message(stdin, buf)
+        if incoming is None:
+            return
+        framing, raw = incoming
+        if not raw:
+            _write_message(_parse_error(), framing)
+            continue
         try:
-            message = json.loads(line)
-        except json.JSONDecodeError:
-            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}) + "\n")
-            sys.stdout.flush()
+            message = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            _write_message(_parse_error(), framing)
+            continue
+        if not isinstance(message, dict):
+            _write_message(_parse_error(), framing)
             continue
         reply = handle(message)
         if reply is not None:
-            sys.stdout.write(json.dumps(reply) + "\n")
-            sys.stdout.flush()
+            _write_message(reply, framing)
 
 
 if __name__ == "__main__":
