@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual use · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual" aria-current="page">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Manual use with curl</h1>
+<pre><code>export MAIPRIORITY_API_BASE='https://app.maipriority.com'
+export MAIPRIORITY_TOKEN='mai_pat_…'
+
+curl -sS "$MAIPRIORITY_API_BASE/api/v1/me" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN"
+
+curl -sS "$MAIPRIORITY_API_BASE/api/v1/projects?limit=50&offset=0" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN"</code></pre>
+<h2>Propose a task</h2>
+<pre><code>curl -sS -X POST "$MAIPRIORITY_API_BASE/api/v1/proposals" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: add-login-task-1" \
+  -d '{
+    "summary": "Add login task",
+    "project_id": 123,
+    "ops": [{
+      "op": "create_task",
+      "title": "Ship login copy",
+      "task_type": "development",
+      "est_hours": 3,
+      "est_unit": "hours"
+    }]
+  }'</code></pre>
+<h2>Human approve</h2>
+<p>Type this yourself. Use a token that has <code>proposals:approve</code>. Coding-tool tokens should omit that scope.</p>
+<pre><code>curl -sS -X POST "$MAIPRIORITY_API_BASE/api/v1/proposals/PROPOSAL_ID/approve" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN"</code></pre>
+<p>You can also approve in Settings. Review every stored field. The summary is only a label from the tool.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

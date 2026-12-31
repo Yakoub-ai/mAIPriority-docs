@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/" aria-current="page">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>mAI.Priority documentation</h1>
+<p class="lead">mAI.Priority is a portfolio and delivery planner. You collect initiatives, score them, add evidence, and keep estimates, dates, documents, and tasks in one place. Coding tools can read the same records through a personal token. Every machine write is a proposal you approve.</p>
+<figure>
+  <img src="/img/screenshots/marketing-home.png" alt="mAI.Priority marketing homepage">
+  <figcaption>Live marketing site at maipriority.com, captured 31 December 2026.</figcaption>
+</figure>
+<div class="cards">
+  <div class="card"><h3>Use the product</h3><p>Start with <a href="/how-it-works">how it works</a>, then <a href="/projects">projects</a>, <a href="/value-cost-estimates">value and estimates</a>, and <a href="/dates">dates</a>.</p></div>
+  <div class="card"><h3>Connect a coding tool</h3><p>Mint a token, then follow <a href="/quick-start">quick start</a>, <a href="/mcp">MCP</a>, and <a href="/install">installation</a>.</p></div>
+</div>
+<h2>Words used in the product</h2>
+<ul>
+  <li>In the UI, <strong>initiative</strong> means a <strong>project</strong>. The API uses <code>projects</code>.</li>
+  <li>The browser talks to first-party <code>/api</code> with a session cookie.</li>
+  <li>CLIs, MCP, and scripts talk to <code>https://app.maipriority.com/api/v1</code> with a personal token.</li>
+</ul>
+<p>Signed-in screens such as the portfolio, project page, Gantt, and Settings need an account. Those screenshots are not on this site yet. Public pages from the live app are included where they help.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

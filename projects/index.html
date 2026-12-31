@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects and initiatives · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects" aria-current="page">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Creating projects and initiatives</h1>
+<p class="lead">Create an initiative from the portfolio. Give it a concrete name, a value type, and the four score inputs. You can fill dates, estimates, and notes later.</p>
+<figure>
+  <img src="/img/screenshots/app-auth.png" alt="mAI.Priority sign-in page">
+  <figcaption>The portfolio itself is behind sign-in. This is the live sign-in page at app.maipriority.com/auth.</figcaption>
+</figure>
+<h2>Create in the app</h2>
+<ol>
+  <li>Sign in at <a href="https://app.maipriority.com/auth">app.maipriority.com</a>.</li>
+  <li>Open Portfolio and add an initiative.</li>
+  <li>Set name, type, value, urgency, effort, and optional risk reduction.</li>
+  <li>Open the project to add overview notes, tasks, documents, financials, and timeline.</li>
+</ol>
+<h2>Fields that matter at create time</h2>
+<table>
+  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>Short, concrete initiative name.</td></tr>
+    <tr><td><code>type</code></td><td>Must match one of your value types. Defaults include Learning, Company value, and Cost or time saving.</td></tr>
+    <tr><td><code>value</code>, <code>urgency</code>, <code>effort</code>, <code>risk_reduction</code></td><td>0–10 scores, half-point steps. Risk reduction defaults to 0.</td></tr>
+    <tr><td><code>status</code></td><td><code>backlog</code>, <code>active</code>, <code>on_hold</code>, <code>cancelled</code>, <code>finished</code>. The UI labels finished as Done.</td></tr>
+    <tr><td><code>sdlc_phase</code></td><td>idea → discovery → requirements → solution_design → ready_for_delivery → exported → validated → archived.</td></tr>
+    <tr><td>Dates and estimates</td><td><code>start_date</code>, <code>projected_end_date</code>, <code>est_hours</code>, <code>est_unit</code>.</td></tr>
+    <tr><td><code>repo_url</code></td><td>Optional http(s) link. The server stores the URL and does not clone the repo.</td></tr>
+  </tbody>
+</table>
+<p>The server computes the priority <code>score</code>. Clients cannot set it.</p>
+<h2>Create from the API</h2>
+<p>A coding tool or script does not insert a project directly. It creates a pending proposal with op <code>create_project</code>. Required fields are the same create fields as the app: name, type, value, urgency, and effort at minimum. See <a href="/api">REST API</a> and <a href="/manual">manual use</a>.</p>
+<p>Public API v1 cannot delete a project, and it cannot set status to <code>on_hold</code> or <code>cancelled</code>. Those stay human actions in the app, and hold/cancel require a reason.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

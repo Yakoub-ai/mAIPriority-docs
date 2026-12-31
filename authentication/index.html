@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authentication · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication" aria-current="page">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Authentication</h1>
+<p>People sign in with a magic link, Google, GitHub, or email and password. Optional MFA can be required. That browser session is the UI credential.</p>
+<figure>
+  <img src="/img/screenshots/app-auth.png" alt="Sign-in form with password, magic link, Google, and GitHub">
+  <figcaption>Live sign-in page.</figcaption>
+</figure>
+<h2>Personal tokens</h2>
+<ul>
+  <li>Mint and revoke in Settings while signed in. MFA is required when you enrolled it or the team requires it.</li>
+  <li>Format: <code>mai_pat_</code> plus a random secret. Shown once.</li>
+  <li>The server stores an HMAC-SHA256 hash with a server pepper, plus prefix, last four, scopes, expiry, last-used time, and revoke flag.</li>
+  <li>Default expiry is 90 days. Mint may choose up to 365 days. A user may hold 20 tokens.</li>
+  <li>Send <code>Authorization: Bearer mai_pat_…</code> on <code>/api/v1</code> only.</li>
+</ul>
+<p>Rotate by revoking, then minting. The old secret dies on the next request. Account delete, leaving a team, or owner removal of a member revokes that person’s tokens.</p>
+<p>The Settings mint form currently issues the coding-tool read and propose scopes, plus optional <code>proposals:approve</code>.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

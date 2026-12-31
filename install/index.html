@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install" aria-current="page">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Installation</h1>
+<p>You need Python 3, a personal token, and the two install files:</p>
+<ul>
+  <li><a href="/install/mcp/server.py">MCP server</a></li>
+  <li><a href="/install/skill/SKILL.md">Skill</a></li>
+</ul>
+<pre><code>mkdir -p ~/.maipriority/mcp ~/.maipriority/skill
+curl -fsSL https://docs.maipriority.com/install/mcp/server.py -o ~/.maipriority/mcp/server.py
+curl -fsSL https://docs.maipriority.com/install/skill/SKILL.md -o ~/.maipriority/skill/SKILL.md
+export MAIPRIORITY_TOKEN='mai_pat_…'</code></pre>
+<p>Until DNS for docs.maipriority.com is live, use the Vercel deployment URL for those downloads.</p>
+<h2>Grok Build</h2>
+<p>Add a local MCP server that runs <code>python3</code> with the downloaded <code>server.py</code>, and set env <code>MAIPRIORITY_TOKEN</code>. Put the skill where Grok Build loads project skills, or paste its instructions into the session. Keep the token in the environment, not in a committed file.</p>
+<pre><code>{
+  "mcpServers": {
+    "maipriority": {
+      "command": "python3",
+      "args": ["/home/you/.maipriority/mcp/server.py"],
+      "env": {
+        "MAIPRIORITY_TOKEN": "mai_pat_…",
+        "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
+      }
+    }
+  }
+}</code></pre>
+<h2>VS Code</h2>
+<p>Create <code>.vscode/mcp.json</code> in the checkout, or add the server in the MCP user config. Use the same command, args, and env as above. Do not commit a real token. Prefer an env file outside git.</p>
+<h2>Claude Code</h2>
+<pre><code>claude mcp add maipriority --env MAIPRIORITY_TOKEN="$MAIPRIORITY_TOKEN" -- python3 "$HOME/.maipriority/mcp/server.py"</code></pre>
+<p>Copy <code>SKILL.md</code> into the Claude Code skills directory for the project or user, following Claude Code’s skill layout. Restart the session so the MCP tools appear.</p>
+<h2>Other CLIs</h2>
+<p>Any tool that can launch a stdio MCP server can run the same command. If the tool has no MCP support, use <a href="/manual">manual curl</a>.</p>
+<h2>Manual use</h2>
+<p>No MCP is required. Export the token and call <code>/api/v1</code> with curl. Approve in Settings, or with a second token that has <code>proposals:approve</code>.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

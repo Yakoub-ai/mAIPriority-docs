@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REST API · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api" aria-current="page">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>REST API</h1>
+<p>Base URL: <code>https://app.maipriority.com/api/v1</code>. This page follows the live contract at <a href="https://app.maipriority.com/api/v1/openapi.json">GET /api/v1/openapi.json</a>.</p>
+<p><code>GET /api/v1</code> itself returns 405. Use a resource path.</p>
+<h2>Reads</h2>
+<table>
+  <thead><tr><th>Method</th><th>Path</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>GET</td><td><code>/me</code></td><td>user id, email, role, token id, scopes, expiry.</td></tr>
+    <tr><td>GET</td><td><code>/projects</code></td><td>Paginated. Default 50, max 100. Card fields include id, slug, name, status, sdlc_phase, estimates, dates, repo_url, updated_at.</td></tr>
+    <tr><td>GET</td><td><code>/projects/{project_id}</code></td><td>Same card plus <code>type</code>.</td></tr>
+    <tr><td>GET</td><td><code>/projects/{project_id}/tasks</code></td><td>Default 100, max 200.</td></tr>
+    <tr><td>GET</td><td><code>/tasks/{task_id}</code></td><td>Full task including notes and estimates.</td></tr>
+    <tr><td>GET</td><td><code>/projects/{project_id}/documents</code></td><td>List without bodies unless <code>include=content</code>.</td></tr>
+    <tr><td>GET</td><td><code>/documents/{doc_id}</code></td><td>Title, type, status, markdown, updated_at.</td></tr>
+    <tr><td>GET</td><td><code>/projects/{project_id}/estimates</code></td><td>Project hours, unit, dates, plus each task estimate.</td></tr>
+    <tr><td>GET</td><td><code>/projects/{project_id}/repo</code></td><td><code>{"repo_url":"..."}</code>, empty string when unset.</td></tr>
+    <tr><td>GET</td><td><code>/proposals</code></td><td>Caller’s proposals, paginated.</td></tr>
+    <tr><td>GET</td><td><code>/proposals/{proposal_id}</code></td><td>One proposal.</td></tr>
+    <tr><td>GET</td><td><code>/openapi.json</code></td><td>Unauthenticated machine contract.</td></tr>
+  </tbody>
+</table>
+<h2>Writes are proposals</h2>
+<p><code>POST /proposals</code> stores a pending proposal. Body: <code>summary</code> (max 500), optional <code>project_id</code>, and <code>ops</code> (1–20). Optional header <code>Idempotency-Key</code> (max 128) makes retries return the first proposal.</p>
+<p>Allowed ops:</p>
+<ul>
+  <li><code>create_project</code> — ProjectCreate fields. <code>type</code> is the project type when <code>op</code> is present.</li>
+  <li><code>patch_project</code> — name, start_date, projected_end_date, repo_url, est_hours, est_unit.</li>
+  <li><code>create_task</code> / <code>patch_task</code> — task fields including estimates. Patch allow-list: title, notes, status, task_type, owner, due_date, blocked, est_hours, est_unit.</li>
+  <li><code>create_document</code> / <code>patch_document</code> — patch requires <code>document_id</code> and <code>expected_updated_at</code>.</li>
+  <li><code>patch_project_estimate</code> — est_hours, est_unit, start_date, projected_end_date.</li>
+</ul>
+<p><code>POST /proposals/{id}/approve</code> and <code>/reject</code> need <code>proposals:approve</code>. Approve applies with the same models as the app. A failed apply can return the apply error status.</p>
+<h2>Errors</h2>
+<table>
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>401</td><td>Missing, bad, expired, or revoked token. Session JWT also 401.</td></tr>
+    <tr><td>403</td><td>Missing scope or role.</td></tr>
+    <tr><td>404</td><td>Unknown or hidden id.</td></tr>
+    <tr><td>409</td><td>Document conflict, or apply failure.</td></tr>
+    <tr><td>422</td><td>Validation, including client-supplied score or forbidden status.</td></tr>
+    <tr><td>429</td><td>Rate limit.</td></tr>
+  </tbody>
+</table>
+<h2>Out of v1</h2>
+<p>Billing, GDPR, teams, MFA, profile, in-app AI chat, deletes, SDLC artifact CRUD, financial <code>cost_analysis</code>, subtasks, comments, milestones, time entries, exports, and direct POST/PATCH of tasks or documents.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

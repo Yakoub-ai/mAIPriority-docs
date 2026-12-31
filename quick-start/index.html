@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick start · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start" aria-current="page">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Quick start</h1>
+<ol>
+  <li>Sign in and open <a href="https://app.maipriority.com/settings">Settings</a>.</li>
+  <li>Under API tokens, name a token and mint it. Leave “Allow approve / reject from a terminal” unchecked for a coding-tool token. Copy the secret once. It starts with <code>mai_pat_</code>.</li>
+  <li>Store it as <code>MAIPRIORITY_TOKEN</code> on your laptop. Do not paste a live secret into chat, logs, or tickets.</li>
+  <li>Call identity:</li>
+</ol>
+<pre><code>export MAIPRIORITY_TOKEN='mai_pat_…'
+export MAIPRIORITY_API_BASE='https://app.maipriority.com'
+curl -sS "$MAIPRIORITY_API_BASE/api/v1/me" \
+  -H "Authorization: Bearer $MAIPRIORITY_TOKEN"</code></pre>
+<ol start="5">
+  <li>Install the MCP server and skill from <a href="/install">Installation</a>.</li>
+  <li>Connect a checkout as described in <a href="/repo-connection">Repo connection</a>.</li>
+  <li>Approve pending proposals in Settings. Coding tools never approve.</li>
+</ol>
+<div class="warn">Unauthenticated <code>GET /api/v1/me</code> returns 401 <code>Invalid token</code>. Browser cookies and session JWTs are not accepted on <code>/api/v1</code>.</div>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

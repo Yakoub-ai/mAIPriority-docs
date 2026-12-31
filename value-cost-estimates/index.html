@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Value, cost, and estimates · mAI.Priority docs</title>
+  <meta name="description" content="Product and API documentation for mAI.Priority.">
+  <link rel="icon" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/docs.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/img/icon.png" alt=""> mAI.Priority docs</a>
+    <nav>
+      <a href="https://maipriority.com">Product site</a>
+      <a href="https://app.maipriority.com">Open app</a>
+      <a href="/quick-start">Quick start</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates" aria-current="page">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <main id="content">
+      
+<h1>Value, cost, and estimates</h1>
+<p class="lead">The product keeps three different estimate surfaces, plus a financial model. They answer different questions and are not auto-synced into one number.</p>
+<h2>Priority score (WSJF)</h2>
+<p>Scores use Weighted Shortest Job First:</p>
+<ul>
+  <li>Cost of Delay = weighted value + weighted urgency + weighted risk reduction.</li>
+  <li>Job size = effort, with anything under 1 counted as 1, raised to the job-size exponent.</li>
+  <li>Score = Cost of Delay ÷ job size, rounded half-up to two decimals.</li>
+</ul>
+<p>Example from Help: value 8, urgency 7, risk reduction 0, effort 3 gives (8+7+0)÷3 = 5.00. The same job at effort 10 scores 1.50. In Settings you can weight the Cost of Delay parts and set the job-size exponent. Saving those weights re-scores projects you own.</p>
+<figure>
+  <img src="/img/screenshots/app-help.png" alt="Help page section explaining WSJF scoring">
+  <figcaption>Live Help page, including the WSJF explanation.</figcaption>
+</figure>
+<h2>Hour estimates</h2>
+<table>
+  <thead><tr><th>Surface</th><th>Fields</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Project estimate</td><td><code>est_hours</code>, <code>est_unit</code></td><td>Independent of the sum of task hours. Units: hours, days, weeks, months.</td></tr>
+    <tr><td>Task estimates</td><td>task <code>est_hours</code>, <code>est_unit</code></td><td>Live on the Kanban card and on <code>GET /api/v1/projects/{id}/estimates</code>.</td></tr>
+    <tr><td>Financial phase hours</td><td><code>cost_analysis</code> phase hours</td><td>Planning, development, testing, design, documentation, deployment. Used with the rate card.</td></tr>
+  </tbody>
+</table>
+<p>If project dates move and the patch does not set the estimate, the app can re-derive hours from working days (8 h/day, 5 d/week, 20 d/month). Logged time entries do not rewrite <code>est_hours</code>.</p>
+<h2>Cost and ROI</h2>
+<p>On paid plans with financial reports, a project Financials tab holds phase hours, one-time and recurring costs, and value or savings inputs. Portfolio views roll cost and value up so you can compare where to invest next. Public API v1 does not read or write <code>cost_analysis</code>. Keep financial edits in the app.</p>
+<p>WSJF <code>effort</code> is job size for ranking. It is not the same field as <code>est_hours</code>.</p>
+
+      <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+    </main>
+  </div>
+  <script src="/js/docs.js"></script>
+</body>
+</html>
