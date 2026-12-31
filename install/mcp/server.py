@@ -457,6 +457,7 @@ def _read_exact(stdin, buf: bytearray, size: int) -> bytes | None:
     while len(buf) < size:
         chunk = stdin.read(size - len(buf))
         if not chunk:
+            buf.clear()
             return None
         buf.extend(chunk)
     data = bytes(buf[:size])
@@ -468,7 +469,11 @@ def _read_until(stdin, buf: bytearray, marker: bytes) -> bytes | None:
     while marker not in buf:
         chunk = stdin.read(1)
         if not chunk:
-            return None if not buf else bytes(buf)
+            if not buf:
+                return None
+            data = bytes(buf)
+            buf.clear()
+            return data
         buf.extend(chunk)
     idx = buf.index(marker) + len(marker)
     data = bytes(buf[:idx])
@@ -521,13 +526,13 @@ def _next_message(stdin, buf: bytearray) -> tuple[str, bytes] | None:
         while not (header.endswith(b"\n\n") or header.endswith(b"\r\n\r\n")):
             nxt = _read_until(stdin, buf, b"\n")
             if nxt is None:
-                return "content-length", b""
+                return None
             header.extend(nxt)
     else:
         while not header.endswith(b"\r\n\r\n"):
             nxt = _read_until(stdin, buf, b"\n")
             if nxt is None:
-                return "content-length", b""
+                return None
             header.extend(nxt)
 
     length = _header_length(bytes(header))
@@ -535,7 +540,7 @@ def _next_message(stdin, buf: bytearray) -> tuple[str, bytes] | None:
         return "content-length", b""
     body = _read_exact(stdin, buf, length)
     if body is None:
-        return "content-length", b""
+        return None
     return "content-length", body
 
 
