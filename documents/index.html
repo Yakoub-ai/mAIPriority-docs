@@ -26,11 +26,23 @@
       
 <h1>Documents, tasks, and delivery evidence</h1>
 <p class="lead">A project page holds overview notes, a Kanban board, documents, research, architecture, financials, and governance artifacts.</p>
+<figure>
+  <img src="/img/screenshots/app-project-overview.png" alt="Project Overview tab">
+  <figcaption>Overview holds research, plan, requirements, solution, and readiness. Local run of the real app.</figcaption>
+</figure>
 <h2>Documents</h2>
 <p>Document types are <code>brainstorm</code>, <code>prd</code>, <code>architecture</code>, <code>test_plan</code>, <code>release_notes</code>, and <code>custom</code>. Status is <code>draft</code>, <code>in_review</code>, or <code>approved</code>. New documents can start from a markdown skeleton. Content is capped at 100 000 characters. A project can hold 100 documents.</p>
 <p>API patches that change a document send <code>expected_updated_at</code> from the last read. A stale value returns 409 so two editors do not silently overwrite each other.</p>
+<figure>
+  <img src="/img/screenshots/app-project-docs.png" alt="Project Documentation tab with a draft PRD in split markdown view">
+  <figcaption>Documentation tab. Local run of the real app.</figcaption>
+</figure>
 <h2>Tasks</h2>
-<p>Task status is <code>todo</code>, <code>doing</code>, or <code>done</code>. Types include task, research, requirement, design, development, test, and release. Cards can hold notes, owner, due date, blocked flag, and estimates.</p>
+<p>Task status is <code>todo</code>, <code>doing</code>, or <code>done</code>. Types include task, research, requirement, design, development, test, and release. Cards can hold notes, owner, due date, blocked flag, and estimates. Open the Board tab to move cards.</p>
+<figure>
+  <img src="/img/screenshots/app-project-board.png" alt="Project Board with To do, Doing, and Done columns">
+  <figcaption>Board tab. Local run of the real app.</figcaption>
+</figure>
 <h2>Other evidence</h2>
 <p>Requirements, risks, decisions, and test cases live in the app. Public API v1 does not expose those CRUD routes. The skill may mention them in prose. Exports and in-app AI can still use them.</p>
 

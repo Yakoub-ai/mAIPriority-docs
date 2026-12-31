@@ -30,12 +30,12 @@
   <li><a href="/install/mcp/server.py">MCP server</a></li>
   <li><a href="/install/skill/SKILL.md">Skill</a></li>
 </ul>
-<p>Until <code>docs.maipriority.com</code> points at this site, download from the current host:</p>
+<p>Download from the docs host:</p>
 <pre><code>mkdir -p ~/.maipriority/mcp ~/.maipriority/skill
-curl -fsSL https://maipriority-docs.vercel.app/install/mcp/server.py -o ~/.maipriority/mcp/server.py
-curl -fsSL https://maipriority-docs.vercel.app/install/skill/SKILL.md -o ~/.maipriority/skill/SKILL.md
+curl -fsSL https://docs.maipriority.com/install/mcp/server.py -o ~/.maipriority/mcp/server.py
+curl -fsSL https://docs.maipriority.com/install/skill/SKILL.md -o ~/.maipriority/skill/SKILL.md
 export MAIPRIORITY_TOKEN='mai_pat_…'</code></pre>
-<p>After DNS for <code>docs.maipriority.com</code> is live, the same paths work at <code>https://docs.maipriority.com/install/…</code>.</p>
+<p>The same paths also work at <code>https://maipriority-docs.vercel.app/install/…</code>.</p>
 <h2>Grok Build</h2>
 <p>Add a local MCP server that runs <code>python3</code> with the downloaded <code>server.py</code>, and set env <code>MAIPRIORITY_TOKEN</code>. Put the skill where Grok Build loads project skills, or paste its instructions into the session. Keep the token in the environment, not in a committed file.</p>
 <pre><code>{

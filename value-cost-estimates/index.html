@@ -38,6 +38,10 @@
   <img src="/img/screenshots/app-help.png" alt="Help page section explaining WSJF scoring">
   <figcaption>Live Help page, including the WSJF explanation.</figcaption>
 </figure>
+<figure>
+  <img src="/img/screenshots/app-new-initiative.png" alt="Score sliders and live priority score in the New Initiative drawer">
+  <figcaption>Score inputs and the live priority score. Local run of the real app.</figcaption>
+</figure>
 <h2>Hour estimates</h2>
 <table>
   <thead><tr><th>Surface</th><th>Fields</th><th>Notes</th></tr></thead>
@@ -50,6 +54,15 @@
 <p>If project dates move and the patch does not set the estimate, the app can re-derive hours from working days (8 h/day, 5 d/week, 20 d/month). Logged time entries do not rewrite <code>est_hours</code>.</p>
 <h2>Cost and ROI</h2>
 <p>On paid plans with financial reports, a project Financials tab holds phase hours, one-time and recurring costs, and value or savings inputs. Portfolio views roll cost and value up so you can compare where to invest next. Public API v1 does not read or write <code>cost_analysis</code>. Keep financial edits in the app.</p>
+<p>Set the rate card first in Settings → Financial &amp; Staffing. Then open the project Financials tab and fill phase hours. Free does not include financial reports. Starter and above do.</p>
+<figure>
+  <img src="/img/screenshots/app-settings-financial.png" alt="Settings Financial and Staffing rate card">
+  <figcaption>Rate card in Settings. Local run of the real app.</figcaption>
+</figure>
+<figure>
+  <img src="/img/screenshots/app-project-financials.png" alt="Project Financials tab with value projection and phase hours">
+  <figcaption>Project Financials tab. Local run of the real app on a paid-plan demo account.</figcaption>
+</figure>
 <p>WSJF <code>effort</code> is job size for ranking. It is not the same field as <code>est_hours</code>.</p>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>

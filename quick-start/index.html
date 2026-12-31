@@ -25,6 +25,14 @@
     <main id="content">
       
 <h1>Quick start</h1>
+<figure>
+  <img src="/img/screenshots/app-auth.png" alt="Sign-in page">
+  <figcaption>Sign in, then open Settings.</figcaption>
+</figure>
+<figure>
+  <img src="/img/screenshots/app-settings-tokens.png" alt="Settings API tokens mint form">
+  <figcaption>Name the token and mint it. Leave approve-from-terminal unchecked for a coding tool. Local run of the real app.</figcaption>
+</figure>
 <ol>
   <li>Sign in and open <a href="https://app.maipriority.com/settings">Settings</a>.</li>
   <li>Under API tokens, name a token and mint it. Leave “Allow approve / reject from a terminal” unchecked for a coding-tool token. Copy the secret once. It starts with <code>mai_pat_</code>.</li>
@@ -40,6 +48,10 @@ curl -sS "$MAIPRIORITY_API_BASE/api/v1/me" \
   <li>Connect a checkout as described in <a href="/repo-connection">Repo connection</a>.</li>
   <li>Approve pending proposals in Settings. Coding tools never approve.</li>
 </ol>
+<figure>
+  <img src="/img/screenshots/app-settings-proposals.png" alt="Pending API proposal with stored fields and Approve or Reject">
+  <figcaption>Review every stored field, then Approve or Reject. Local run of the real app.</figcaption>
+</figure>
 <div class="warn">Unauthenticated <code>GET /api/v1/me</code> returns 401 <code>Invalid token</code>. Browser cookies and session JWTs are not accepted on <code>/api/v1</code>.</div>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
