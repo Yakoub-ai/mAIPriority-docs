@@ -27,12 +27,12 @@
 <h1>Installation</h1>
 <p>API, MCP, and coding-tool skills are part of Starter, Pro, and Teams. You need Python 3 and a personal token from a paid plan. You may use mAI.Priority’s connector, optional specialists, or your own agent. Every machine write stays a proposal a person approves.</p>
 <h2>Skills repo</h2>
-<p>The portable package will live at <a href="https://github.com/Yakoub-ai/mAIPriority-AI">https://github.com/Yakoub-ai/mAIPriority-AI</a>. That repository is not created yet. Until it exists, download the connector files from this docs host. When the skills repo is available, clone it and point each tool at <code>mcp/server.py</code> and <code>skills/maipriority/SKILL.md</code> in that checkout. Specialist skills, when published there, stay optional.</p>
-<pre><code># When the skills repo exists:
-git clone https://github.com/Yakoub-ai/mAIPriority-AI.git
+<p>Clone the public package at <a href="https://github.com/Yakoub-ai/mAIPriority-AI">https://github.com/Yakoub-ai/mAIPriority-AI</a>. Point each tool at <code>mcp/server.py</code> and <code>skills/maipriority/SKILL.md</code> in that checkout. Optional specialists live under <code>skills/specialists/</code>. Per-tool notes are in the repo’s <code>install/</code> folder.</p>
+<pre><code>git clone https://github.com/Yakoub-ai/mAIPriority-AI.git
 # Then launch python3 mAIPriority-AI/mcp/server.py over stdio.</code></pre>
+<p>Tool pages in that repo: <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/grok-build.md">Grok Build</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/vscode-copilot.md">VS Code</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/claude-code.md">Claude Code</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/cursor.md">Cursor</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/codex.md">Codex</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/pi.md">Pi</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/windsurf.md">Windsurf</a>, <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/stdio-mcp-curl.md">stdio MCP or curl</a>, and <a href="https://github.com/Yakoub-ai/mAIPriority-AI/blob/main/install/bring-your-own-agent.md">bring your own agent</a>.</p>
 <h2>Download fallback</h2>
-<p>You need the two install files from this site:</p>
+<p>If you prefer not to clone, download the two connector files from this site:</p>
 <ul>
   <li><a href="/install/mcp/server.py">MCP server</a></li>
   <li><a href="/install/skill/SKILL.md">Connector skill</a></li>
@@ -51,7 +51,7 @@ export MAIPRIORITY_TOKEN='mai_pat_…'</code></pre>
     "MAIPRIORITY_API_BASE": "https://app.maipriority.com"
   }
 }</code></pre>
-<p>Replace <code>/home/you</code> with your home directory. After the skills repo is public, point <code>args</code> at that clone’s <code>mcp/server.py</code> instead.</p>
+<p>Replace <code>/home/you</code> with your home directory. If you cloned the skills repo, point <code>args</code> at that clone’s <code>mcp/server.py</code> instead.</p>
 <h2>Grok Build</h2>
 <p>Add a local MCP server that runs <code>python3</code> with the downloaded <code>server.py</code>, and set env <code>MAIPRIORITY_TOKEN</code>. Put the skill where Grok Build loads project skills, or paste its instructions into the session.</p>
 <pre><code>{

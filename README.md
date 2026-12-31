@@ -12,4 +12,4 @@ Signed-in screenshots are from a local run of the real app with demo data. Publi
 
 The machine contract is [GET /api/v1/openapi.json](https://app.maipriority.com/api/v1/openapi.json). This docs release also publishes the 1.1.0 snapshot at `/openapi.json`, taken from current app master.
 
-API, MCP, and coding-tool skills need a paid plan. Free keeps the web app and can still revoke leftover tokens. The portable skills repo will be [Yakoub-ai/mAIPriority-AI](https://github.com/Yakoub-ai/mAIPriority-AI); until that repo exists, install files stay on this docs host.
+API, MCP, and coding-tool skills need a paid plan. Free keeps the web app and can still revoke leftover tokens. The portable skills repo is [Yakoub-ai/mAIPriority-AI](https://github.com/Yakoub-ai/mAIPriority-AI). Install files also stay on this docs host as a download fallback.
