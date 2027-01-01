@@ -2,7 +2,7 @@
 """Local stdio MCP server for mAI.Priority.
 
 Reads MAIPRIORITY_TOKEN and MAIPRIORITY_API_BASE (default https://app.maipriority.com)
-and calls /api/v1. Eleven tools. No approve or reject tool. Never returns the token.
+and calls /api/v1. Twenty-one tools. No approve or reject tool. Never returns the token.
 Does not shell out, read .env, or open hosts other than the configured API base.
 """
 from __future__ import annotations
@@ -36,7 +36,17 @@ TOOLS = [
     },
     {
         "name": "get_project",
-        "description": "Get one project and its stored repo_url.",
+        "description": "Get one thin project card and its stored repo_url.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"project_id": {"type": "integer"}},
+            "required": ["project_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_plan",
+        "description": "Get intake, overview, architecture Mermaid, WSJF inputs, score, and readiness.",
         "inputSchema": {
             "type": "object",
             "properties": {"project_id": {"type": "integer"}},
@@ -99,6 +109,116 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {"project_id": {"type": "integer"}},
+            "required": ["project_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_requirements",
+        "description": "List requirements on a project.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_id": {"type": "integer"},
+                "limit": {"type": "integer"},
+                "offset": {"type": "integer"},
+            },
+            "required": ["project_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_requirement",
+        "description": "Get one requirement.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"requirement_id": {"type": "integer"}},
+            "required": ["requirement_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_risks",
+        "description": "List risks on a project.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_id": {"type": "integer"},
+                "limit": {"type": "integer"},
+                "offset": {"type": "integer"},
+            },
+            "required": ["project_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_risk",
+        "description": "Get one risk.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"risk_id": {"type": "integer"}},
+            "required": ["risk_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_decisions",
+        "description": "List decisions on a project.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_id": {"type": "integer"},
+                "limit": {"type": "integer"},
+                "offset": {"type": "integer"},
+            },
+            "required": ["project_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_decision",
+        "description": "Get one decision.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"decision_id": {"type": "integer"}},
+            "required": ["decision_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_test_cases",
+        "description": "List test cases on a project.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_id": {"type": "integer"},
+                "limit": {"type": "integer"},
+                "offset": {"type": "integer"},
+            },
+            "required": ["project_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_test_case",
+        "description": "Get one test case.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"test_case_id": {"type": "integer"}},
+            "required": ["test_case_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_milestones",
+        "description": "List milestones on a project.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "project_id": {"type": "integer"},
+                "limit": {"type": "integer"},
+                "offset": {"type": "integer"},
+            },
             "required": ["project_id"],
             "additionalProperties": False,
         },
@@ -205,6 +325,8 @@ def call_tool(name: str, arguments: dict | None) -> dict:
         if isinstance(project, dict) and "repo_url" not in project and isinstance(repo, dict):
             project["repo_url"] = repo.get("repo_url", "")
         return project
+    if name == "get_plan":
+        return api_request("GET", f"/api/v1/projects/{int(args['project_id'])}/plan")
     if name == "list_tasks":
         return api_request(
             "GET", f"/api/v1/projects/{int(args['project_id'])}/tasks",
@@ -221,6 +343,39 @@ def call_tool(name: str, arguments: dict | None) -> dict:
         return api_request("GET", f"/api/v1/documents/{int(args['doc_id'])}")
     if name == "get_estimates":
         return api_request("GET", f"/api/v1/projects/{int(args['project_id'])}/estimates")
+    if name == "list_requirements":
+        return api_request(
+            "GET", f"/api/v1/projects/{int(args['project_id'])}/requirements",
+            query={"limit": args.get("limit"), "offset": args.get("offset")},
+        )
+    if name == "get_requirement":
+        return api_request("GET", f"/api/v1/requirements/{int(args['requirement_id'])}")
+    if name == "list_risks":
+        return api_request(
+            "GET", f"/api/v1/projects/{int(args['project_id'])}/risks",
+            query={"limit": args.get("limit"), "offset": args.get("offset")},
+        )
+    if name == "get_risk":
+        return api_request("GET", f"/api/v1/risks/{int(args['risk_id'])}")
+    if name == "list_decisions":
+        return api_request(
+            "GET", f"/api/v1/projects/{int(args['project_id'])}/decisions",
+            query={"limit": args.get("limit"), "offset": args.get("offset")},
+        )
+    if name == "get_decision":
+        return api_request("GET", f"/api/v1/decisions/{int(args['decision_id'])}")
+    if name == "list_test_cases":
+        return api_request(
+            "GET", f"/api/v1/projects/{int(args['project_id'])}/test-cases",
+            query={"limit": args.get("limit"), "offset": args.get("offset")},
+        )
+    if name == "get_test_case":
+        return api_request("GET", f"/api/v1/test-cases/{int(args['test_case_id'])}")
+    if name == "list_milestones":
+        return api_request(
+            "GET", f"/api/v1/projects/{int(args['project_id'])}/milestones",
+            query={"limit": args.get("limit"), "offset": args.get("offset")},
+        )
     if name == "create_proposal":
         headers = {}
         if args.get("idempotency_key"):
@@ -257,7 +412,7 @@ def handle(message: dict) -> dict | None:
         return _result(id_, {
             "protocolVersion": "2024-11-05",
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "maipriority", "version": "1.0.0"},
+            "serverInfo": {"name": "maipriority", "version": "1.1.0"},
         })
     if method == "notifications/initialized" or method is None:
         return None
@@ -284,21 +439,133 @@ def handle(message: dict) -> dict | None:
     return _result(id_, error={"code": -32601, "message": f"Method not found: {method}"})
 
 
-def main() -> None:
-    for line in sys.stdin:
-        line = line.strip()
+def _write_message(payload: dict, framing: str) -> None:
+    body = json.dumps(payload).encode("utf-8")
+    if framing == "content-length":
+        sys.stdout.buffer.write(f"Content-Length: {len(body)}\r\n\r\n".encode("ascii") + body)
+        sys.stdout.buffer.flush()
+        return
+    sys.stdout.buffer.write(body + b"\n")
+    sys.stdout.buffer.flush()
+
+
+def _parse_error() -> dict:
+    return {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+
+
+def _read_exact(stdin, buf: bytearray, size: int) -> bytes | None:
+    while len(buf) < size:
+        chunk = stdin.read(size - len(buf))
+        if not chunk:
+            buf.clear()
+            return None
+        buf.extend(chunk)
+    data = bytes(buf[:size])
+    del buf[:size]
+    return data
+
+
+def _read_until(stdin, buf: bytearray, marker: bytes) -> bytes | None:
+    while marker not in buf:
+        chunk = stdin.read(1)
+        if not chunk:
+            if not buf:
+                return None
+            data = bytes(buf)
+            buf.clear()
+            return data
+        buf.extend(chunk)
+    idx = buf.index(marker) + len(marker)
+    data = bytes(buf[:idx])
+    del buf[:idx]
+    return data
+
+
+def _header_length(header_blob: bytes) -> int | None:
+    text = header_blob.decode("ascii", errors="replace")
+    for raw_line in text.replace("\r\n", "\n").split("\n"):
+        line = raw_line.strip()
         if not line:
             continue
+        name, sep, value = line.partition(":")
+        if sep and name.strip().lower() == "content-length":
+            try:
+                length = int(value.strip())
+            except ValueError:
+                return None
+            return length if length >= 0 else None
+    return None
+
+
+def _next_message(stdin, buf: bytearray) -> tuple[str, bytes] | None:
+    while True:
+        while buf[:1] in (b" ", b"\t", b"\r", b"\n"):
+            del buf[:1]
+        if buf:
+            break
+        chunk = stdin.read(1)
+        if not chunk:
+            return None
+        buf.extend(chunk)
+
+    if buf[:1] in (b"{", b"["):
+        line = _read_until(stdin, buf, b"\n")
+        if line is None:
+            return None
+        return "newline", line.strip()
+
+    first_line = _read_until(stdin, buf, b"\n")
+    if first_line is None:
+        return None
+    if b":" not in first_line:
+        return "newline", first_line.strip()
+
+    header = bytearray(first_line)
+    if not header.endswith(b"\r\n"):
+        # Header block used bare LF line endings.
+        while not (header.endswith(b"\n\n") or header.endswith(b"\r\n\r\n")):
+            nxt = _read_until(stdin, buf, b"\n")
+            if nxt is None:
+                return None
+            header.extend(nxt)
+    else:
+        while not header.endswith(b"\r\n\r\n"):
+            nxt = _read_until(stdin, buf, b"\n")
+            if nxt is None:
+                return None
+            header.extend(nxt)
+
+    length = _header_length(bytes(header))
+    if length is None:
+        return "content-length", b""
+    body = _read_exact(stdin, buf, length)
+    if body is None:
+        return None
+    return "content-length", body
+
+
+def main() -> None:
+    stdin = sys.stdin.buffer
+    buf = bytearray()
+    while True:
+        incoming = _next_message(stdin, buf)
+        if incoming is None:
+            return
+        framing, raw = incoming
+        if not raw:
+            _write_message(_parse_error(), framing)
+            continue
         try:
-            message = json.loads(line)
-        except json.JSONDecodeError:
-            sys.stdout.write(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}) + "\n")
-            sys.stdout.flush()
+            message = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            _write_message(_parse_error(), framing)
+            continue
+        if not isinstance(message, dict):
+            _write_message(_parse_error(), framing)
             continue
         reply = handle(message)
         if reply is not None:
-            sys.stdout.write(json.dumps(reply) + "\n")
-            sys.stdout.flush()
+            _write_message(reply, framing)
 
 
 if __name__ == "__main__":

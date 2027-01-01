@@ -21,10 +21,21 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog" aria-current="page">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog" aria-current="page">Changelog</a></aside>
     <main id="content">
       
 <h1>Changelog</h1>
+<h2>2026-12-31 — Public API 1.1.0</h2>
+<ul>
+  <li>OpenAPI 1.1.0 adds lifecycle reads: plan, requirements, risks, decisions, test cases, and milestones. Task reads include assignee and artifact links.</li>
+  <li>Proposal ops cover intake, overview prose, architecture Mermaid, SDLC phase with existing readiness gates, artifacts, and task assignee or artifact links.</li>
+  <li>API and MCP need Starter, Pro, or Teams. Free keeps the web app and can still list and revoke leftover tokens. A valid Free token receives 402.</li>
+  <li>MCP grows to 21 tools. <code>create_proposal</code> stays the only write-shaped tool. There is still no approve tool.</li>
+  <li>The connector skill follows the product lifecycle and, after approval, lightly checks that the update landed and that documentation and planning are correctly recorded.</li>
+  <li>Pending public proposals appear on the project page. A content writer on that project may approve or reject.</li>
+  <li>Install pages name Grok Build, VS Code, Claude Code, Cursor, Codex, Pi, Windsurf, stdio MCP, and bring-your-own-agent use. Users may use their own agents. Optional specialists advise and draft.</li>
+  <li>Portable skills package: <a href="https://github.com/Yakoub-ai/mAIPriority-AI">Yakoub-ai/mAIPriority-AI</a>. Install points at that public repo. The docs-host download fallback stays available.</li>
+</ul>
 <h2>2026-12-31 — Public API v1</h2>
 <ul>
   <li>Personal tokens, Settings mint/revoke, and <code>/api/v1</code>.</li>

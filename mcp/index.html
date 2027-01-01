@@ -21,30 +21,37 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp" aria-current="page">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp" aria-current="page">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Local MCP server</h1>
-<p>The MCP server is a local stdio process. It reads <code>MAIPRIORITY_TOKEN</code> and optional <code>MAIPRIORITY_API_BASE</code> (default <code>https://app.maipriority.com</code>) and calls <code>/api/v1</code>.</p>
-<p>Download <a href="/install/mcp/server.py">mcp/server.py</a>. It needs Python 3 and the standard library only.</p>
+<p>The MCP server is a local stdio process. It reads <code>MAIPRIORITY_TOKEN</code> and optional <code>MAIPRIORITY_API_BASE</code> (default <code>https://app.maipriority.com</code>) and calls <code>/api/v1</code>. API and MCP need a paid plan. Your own agent can launch the same process; mAI.Priority specialists are optional.</p>
+<p>Clone <a href="https://github.com/Yakoub-ai/mAIPriority-AI">Yakoub-ai/mAIPriority-AI</a> and run <code>mcp/server.py</code>, or download <a href="/install/mcp/server.py">mcp/server.py</a> from this site. It needs Python 3 and the standard library only. Server version is 1.1.0.</p>
 <pre><code>export MAIPRIORITY_TOKEN='mai_pat_…'
 python3 mcp/server.py</code></pre>
 <h2>Tools</h2>
+<p>Twenty-one tools. Reads cover the thin project card, the plan, tasks, documents, estimates, artifacts, and milestones. <code>create_proposal</code> is the only write-shaped tool.</p>
 <table>
   <thead><tr><th>Tool</th><th>Maps to</th></tr></thead>
   <tbody>
     <tr><td><code>whoami</code></td><td>GET /me</td></tr>
     <tr><td><code>list_projects</code></td><td>GET /projects</td></tr>
-    <tr><td><code>get_project</code></td><td>GET /projects/{id} and /repo</td></tr>
-    <tr><td><code>list_tasks</code> / <code>get_task</code></td><td>Task reads</td></tr>
+    <tr><td><code>get_project</code></td><td>GET /projects/{id} and /repo — thin card</td></tr>
+    <tr><td><code>get_plan</code></td><td>GET /projects/{id}/plan</td></tr>
+    <tr><td><code>list_tasks</code> / <code>get_task</code></td><td>Task reads, including assignee and artifact links</td></tr>
     <tr><td><code>list_documents</code> / <code>get_document</code></td><td>Document reads</td></tr>
     <tr><td><code>get_estimates</code></td><td>GET estimates</td></tr>
+    <tr><td><code>list_requirements</code> / <code>get_requirement</code></td><td>Requirement reads</td></tr>
+    <tr><td><code>list_risks</code> / <code>get_risk</code></td><td>Risk reads</td></tr>
+    <tr><td><code>list_decisions</code> / <code>get_decision</code></td><td>Decision reads</td></tr>
+    <tr><td><code>list_test_cases</code> / <code>get_test_case</code></td><td>Test-case reads</td></tr>
+    <tr><td><code>list_milestones</code></td><td>Milestone reads</td></tr>
     <tr><td><code>create_proposal</code></td><td>POST /proposals — pending only</td></tr>
     <tr><td><code>list_proposals</code> / <code>get_proposal</code></td><td>Proposal reads</td></tr>
   </tbody>
 </table>
-<p>There is no approve or reject tool. Tool results never include the token. The process does not shell out, read <code>.env</code>, or call hosts other than the configured API base.</p>
-<p>Install snippets for each coding tool are on <a href="/install">Installation</a>.</p>
+<p>There is no approve or reject tool. <code>create_proposal</code> is the only write-shaped tool. Tool results never include the token. The process does not shell out, read <code>.env</code>, or call hosts other than the configured API base. A 402 body is returned as-is so the coding tool can tell the person that API and MCP are on paid plans, with a link to pricing.</p>
+<p>Call <code>get_plan</code> before proposing plan, intake, architecture, or SDLC changes. Install snippets for each coding tool are on <a href="/install">Installation</a>.</p>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
     </main>

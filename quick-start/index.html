@@ -21,10 +21,11 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start" aria-current="page">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start" aria-current="page">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Quick start</h1>
+<p>API, MCP, and coding-tool skills are part of Starter, Pro, and Teams. Free keeps the web app. If you already have leftover tokens, Settings still lists them so you can revoke them.</p>
 <figure>
   <img src="/img/screenshots/app-auth.png" alt="Sign-in page">
   <figcaption>Sign in, then open Settings.</figcaption>
@@ -35,7 +36,7 @@
 </figure>
 <ol>
   <li>Sign in and open <a href="https://app.maipriority.com/settings">Settings</a>.</li>
-  <li>Under API tokens, name a token and mint it. Leave “Allow approve / reject from a terminal” unchecked for a coding-tool token. Copy the secret once. It starts with <code>mai_pat_</code>.</li>
+  <li>On a paid plan, under API tokens, name a token and mint it. Leave “Allow approve / reject from a terminal” unchecked for a coding-tool token. Copy the secret once. It starts with <code>mai_pat_</code>. A new coding-tool token includes artifact read and propose scopes.</li>
   <li>Store it as <code>MAIPRIORITY_TOKEN</code> on your laptop. Do not paste a live secret into chat, logs, or tickets.</li>
   <li>Call identity:</li>
 </ol>
@@ -44,15 +45,17 @@ export MAIPRIORITY_API_BASE='https://app.maipriority.com'
 curl -sS "$MAIPRIORITY_API_BASE/api/v1/me" \
   -H "Authorization: Bearer $MAIPRIORITY_TOKEN"</code></pre>
 <ol start="5">
-  <li>Install the MCP server and skill from <a href="/install">Installation</a>.</li>
+  <li>Install the MCP server and skill from <a href="/install">Installation</a>. You may also point your own agent at the same MCP or REST contract.</li>
   <li>Connect a checkout as described in <a href="/repo-connection">Repo connection</a>.</li>
-  <li>Approve pending proposals in Settings. Coding tools never approve.</li>
+  <li>Read the plan with <code>GET /api/v1/projects/{id}/plan</code> or MCP <code>get_plan</code> before proposing lifecycle changes.</li>
+  <li>Approve pending proposals on the project page or in Settings. Coding tools never approve.</li>
+  <li>After you approve, the connector lightly checks that the update landed and that documentation and planning are correctly recorded.</li>
 </ol>
 <figure>
   <img src="/img/screenshots/app-settings-proposals.png" alt="Pending API proposal with stored fields and Approve or Reject">
-  <figcaption>Review every stored field, then Approve or Reject. Local run of the real app.</figcaption>
+  <figcaption>Review every stored field, then Approve or Reject. The project page also lists pending public proposals. Local run of the real app.</figcaption>
 </figure>
-<div class="warn">Unauthenticated <code>GET /api/v1/me</code> returns 401 <code>Invalid token</code>. Browser cookies and session JWTs are not accepted on <code>/api/v1</code>.</div>
+<div class="note">Unauthenticated <code>GET /api/v1/me</code> returns 401 <code>Invalid token</code>. Browser cookies and session JWTs are not accepted on <code>/api/v1</code>. A valid token whose holder is on Free receives 402 with <code>upgrade_url</code> <code>/pricing</code>.</div>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
     </main>

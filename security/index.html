@@ -21,27 +21,29 @@
     </nav>
   </header>
   <div class="shell">
-    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security" aria-current="page">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
+    <aside class="side"><h2>Product</h2><a href="/">Overview</a><a href="/how-it-works">How it works</a><a href="/projects">Projects and initiatives</a><a href="/value-cost-estimates">Value, cost, and estimates</a><a href="/dates">Dates and timeline</a><a href="/documents">Documents and evidence</a><a href="/plans">Plans, roles, and teams</a><h2>API and tools</h2><a href="/quick-start">Quick start</a><a href="/authentication">Authentication</a><a href="/scopes">Scopes and roles</a><a href="/api">REST API</a><a href="/openapi">OpenAPI</a><a href="/mcp">MCP</a><a href="/skill">Skill</a><a href="/specialists">Specialists</a><a href="/install">Installation</a><a href="/repo-connection">Repo connection</a><a href="/security" aria-current="page">Security</a><a href="/manual">Manual use</a><a href="/changelog">Changelog</a></aside>
     <main id="content">
       
 <h1>Security</h1>
 <ul>
   <li>Tokens identify one user. Project access is owner, or member of the owner’s active team.</li>
+  <li>API and MCP need a paid plan. A valid Free token receives 402 on <code>/api/v1</code>. Free Settings still lists and revokes leftover tokens.</li>
   <li>Rate limits per token, with a per-user ceiling: 120 reads/minute, 30 proposal creates/minute, 20 approve or reject/minute. Token mint is 10/hour and session-only.</li>
   <li>Audit rows cover mint, revoke, proposal lifecycle, and applied public writes. Secrets are not stored in audit rows.</li>
-  <li>Revoke one token or all tokens in Settings. The next request returns 401.</li>
+  <li>Revoke one token or all tokens in Settings. The next request with a revoked token returns 401.</li>
+  <li>Machine writes stay pending until a person approves. MCP, the connector skill, and specialists never approve.</li>
 </ul>
 <h2>Tokens cannot</h2>
 <ul>
   <li>Use a browser cookie or session JWT on <code>/api/v1</code>.</li>
   <li>Mint or re-read a secret after creation.</li>
   <li>Call billing, GDPR, team admin, invites, MFA enrollment, or in-app AI chat.</li>
-  <li>Delete a project, task, or document.</li>
+  <li>Delete a project, task, document, or artifact.</li>
   <li>Write WSJF score, or set on_hold / cancelled.</li>
-  <li>Approve from MCP or from the skill.</li>
+  <li>Approve from MCP, from the skill, or from a specialist agent.</li>
   <li>Read another tenant’s data.</li>
 </ul>
-<p>The docs host does not receive app session cookies. These pages show CLI and MCP use. They do not call the API from the browser.</p>
+<p>The docs host does not receive app session cookies. These pages show CLI and MCP use. They do not call the API from the browser. Examples use the placeholder <code>mai_pat_…</code>.</p>
 
       <p class="footer">App: <a href="https://app.maipriority.com">app.maipriority.com</a>. Machine contract: <a href="https://app.maipriority.com/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
     </main>
